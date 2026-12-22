@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet restore PersonalBudget.slnx
+      - run: dotnet build PersonalBudget.slnx -c Release --no-restore
+      - run: dotnet test PersonalBudget.slnx -c Release --no-build
