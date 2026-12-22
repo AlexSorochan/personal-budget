@@ -1,0 +1,7 @@
+services:
+  transactions-api:
+    build:
+      context: .
+      dockerfile: src/Transactions.Api/Dockerfile
+    ports:
+      - "8080:8080"
