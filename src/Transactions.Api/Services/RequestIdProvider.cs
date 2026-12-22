@@ -1,6 +1,6 @@
 ﻿namespace Transactions.Api.Services;
 
-public class RequestIdProvider : IRequestIdProvider, ISingletonId, IScopeId, ITransientId
+public class RequestIdProvider : IRequestIdProvider, ISingletonId, IScopedId, ITransientId
 {
     public Guid Id { get; }
 
